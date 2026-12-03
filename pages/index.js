@@ -1,10 +1,10 @@
 import styled from "styled-components";
 
-import { Btn } from "@/components/Button";
+import { Button } from "@/components/Button";
 
 import React, { useState } from "react";
 
-import myComponent from "@/components/myComponent1/myComponent.js";
+import Title from "@/components/Title/Title.js";
 
 const kosmetikProdukt = [
   {
@@ -64,42 +64,30 @@ const StyledDiv = styled.div`
   color: purple;
 `;
 
-export default function HomePage({ setProduct, productToBuy }) {
-  // const [products, setProducts] = useState();
-  // hier später fetchen
-
+export default function HomePage({ setProduct }) {
   return (
     <>
-      {/* vv funktioniert nicht */}
-      <myComponent />
-      <h1>My Cosmetics Store</h1>
+      <Title />
       <div>
-        {kosmetikProdukt &&
-          kosmetikProdukt.map((produkt, index) => (
-            <StyledDiv key={index}>
-              <h1>Name: {produkt.name}</h1>
-              <h2>Brand: {produkt.brand}</h2>
-              <h3>Typ: {produkt.type}</h3>
-              <p>Farbe: {produkt.shade}</p>
-              <p>
-                Vorteile:
-                {produkt.benefits.map((p, index) => (
-                  <>
-                    <span>{p}, </span>
-                  </>
-                ))}
-              </p>
-              <p>
-                <b style={{ color: "white" }}>{produkt.price}</b>
-              </p>
-              <p>produkt.size</p>
-              <Btn
-                setProduct={setProduct}
-                produkt={produkt}
-                productToBuy={productToBuy}
-              />
-            </StyledDiv>
-          ))}
+        {kosmetikProdukt.map((produkt, index) => (
+          <StyledDiv key={index}>
+            <h1>Name: {produkt.name}</h1>
+            <h2>Brand: {produkt.brand}</h2>
+            <h3>Typ: {produkt.type}</h3>
+            <p>Farbe: {produkt.shade}</p>
+            <p>
+              Vorteile:
+              {produkt.benefits.map((advantage, index) => (
+                <span key={index}> {advantage}, </span>
+              ))}
+            </p>
+            <p>
+              <b style={{ color: "white" }}>{produkt.price}</b>
+            </p>
+            <p>Größe: {produkt.size}</p>
+            <Button setProduct={setProduct} produkt={produkt} />
+          </StyledDiv>
+        ))}
       </div>
     </>
   );
